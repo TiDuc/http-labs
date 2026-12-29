@@ -11,14 +11,10 @@ export function ensureSchema(): Promise<void> {
         CREATE TABLE IF NOT EXISTS users (
           id serial PRIMARY KEY,
           username text NOT NULL UNIQUE,
-          password_hash text,
-          google_sub text UNIQUE,
+          password_hash text NOT NULL,
           created_at timestamp with time zone NOT NULL DEFAULT now()
         )
       `);
-      // Upgrades databases created before Google sign-in existed.
-      await db.execute(sql`ALTER TABLE users ALTER COLUMN password_hash DROP NOT NULL`);
-      await db.execute(sql`ALTER TABLE users ADD COLUMN IF NOT EXISTS google_sub text UNIQUE`);
       await db.execute(sql`
         CREATE TABLE IF NOT EXISTS sessions (
           token_hash text PRIMARY KEY,

@@ -2,7 +2,6 @@ import crypto from "node:crypto";
 import { promisify } from "node:util";
 import { and, eq, gt, lt } from "drizzle-orm";
 import { cookies } from "next/headers";
-import type { NextResponse } from "next/server";
 import { db } from "@/db";
 import { sessions, users } from "@/db/schema";
 import { ensureSchema } from "@/lib/ensure-schema";
@@ -36,14 +35,13 @@ export async function verifyPassword(password: string, stored: string): Promise<
 
 const sha256 = (s: string) => crypto.createHash("sha256").update(s).digest("hex");
 
-/** Sets the session cookie on `res` when given (redirect responses), else via next/headers. */
-export async function startSession(userId: number, res?: NextResponse): Promise<void> {
+export async function startSession(userId: number): Promise<void> {
   await ensureSchema();
   const token = crypto.randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 86_400_000);
   await db.delete(sessions).where(lt(sessions.expiresAt, new Date()));
   await db.insert(sessions).values({ tokenHash: sha256(token), userId, expiresAt });
-  (res ? res.cookies : await cookies()).set(SESSION_COOKIE, token, {
+  (await cookies()).set(SESSION_COOKIE, token, {
     httpOnly: true,
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",

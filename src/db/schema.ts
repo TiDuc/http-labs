@@ -3,10 +3,7 @@ import { integer, pgTable, serial, text, timestamp, uniqueIndex } from "drizzle-
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
-  /** Null for accounts that only sign in with Google. */
-  passwordHash: text("password_hash"),
-  /** Google's stable account id (the ID token's `sub`). */
-  googleSub: text("google_sub").unique(),
+  passwordHash: text("password_hash").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

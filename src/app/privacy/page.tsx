@@ -12,11 +12,7 @@ export default function PrivacyPage() {
       <h2 className="pt-4 text-lg font-semibold">What we store</h2>
       <ul className="list-disc space-y-1 pl-5">
         <li>Your username, which appears on the public scoreboard.</li>
-        <li>A hash of your password, if you sign up with a password. The password itself is never stored.</li>
-        <li>
-          Your Google account ID, if you sign in with Google. We ask Google only for your basic profile and do not
-          store your name, email address or photo.
-        </li>
+        <li>A hash of your password. The password itself is never stored.</li>
         <li>Which challenges you solved and when.</li>
         <li>A session cookie that keeps you logged in.</li>
       </ul>

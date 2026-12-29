@@ -54,16 +54,6 @@ npm start -- -p 4310 -H 127.0.0.1
 
 Open <http://localhost:4310>, register an account and pick a challenge.
 
-## Google sign-in (optional)
-
-Add these to `.env` and restart.
-
-| Setting | |
-|---|---|
-| `APP_URL` | `http://localhost:4310` |
-| `AUTH_SECRET` | Another random string |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From a Google OAuth web client with the redirect URI `http://localhost:4310/api/auth/google/callback` |
-
 ## Good to know
 
 - The challenges are vulnerable on purpose. Keep the app on localhost.
