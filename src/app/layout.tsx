@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import Assistant from "@/components/Assistant";
 import LogoutButton from "@/components/LogoutButton";
-import { aiEnabled } from "@/lib/ai";
 import { currentUser } from "@/lib/auth";
 import { getProgress } from "@/lib/scoreboard";
 import "./globals.css";
@@ -72,7 +70,6 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             Terms
           </Link>
         </footer>
-        {aiEnabled() && user && <Assistant />}
       </body>
     </html>
   );

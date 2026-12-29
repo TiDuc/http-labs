@@ -8,7 +8,6 @@
 - Four levels with ten challenges each.
 - Accounts, flag submission and a scoreboard.
 - Flags are derived from a secret in your `.env`, so they differ on every install.
-- Optional AI assistant that gives hints and never sees the real flags.
 
 | Level | Points | Topics |
 |---|---|---|
@@ -55,16 +54,14 @@ npm start -- -p 4310 -H 127.0.0.1
 
 Open <http://localhost:4310>, register an account and pick a challenge.
 
-## Optional settings
+## Google sign-in (optional)
 
 Add these to `.env` and restart.
 
 | Setting | |
 |---|---|
-| `RIVER_API_KEY` | Turns on the AI assistant. Hidden when empty |
-| `AI_BASE_URL`, `AI_MODEL` | Use another OpenAI-compatible provider or model |
-| `APP_URL` | `http://localhost:4310`, needed for Google sign-in |
-| `AUTH_SECRET` | Another random string, needed for Google sign-in |
+| `APP_URL` | `http://localhost:4310` |
+| `AUTH_SECRET` | Another random string |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | From a Google OAuth web client with the redirect URI `http://localhost:4310/api/auth/google/callback` |
 
 ## Good to know
